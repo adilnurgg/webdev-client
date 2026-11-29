@@ -22,7 +22,11 @@ export default function PeopleTable() {
   );
   const addUser = () => {
     const newUser = createUser(user);
-    enrollIntoCourse(newUser._id, cid as string);
+    enrollIntoCourse({
+      _id: crypto.randomUUID(),
+      user: newUser._id,
+      course: cid as string,
+    });
   };
 
   return (

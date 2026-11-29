@@ -3,25 +3,29 @@ import { useEffect, useState } from "react";
 import * as client from "./client";
 import { FaTrash } from "react-icons/fa6";
 import { FaPlusCircle } from "react-icons/fa";
+type Todo = { id: number; title: string; completed: boolean };
 export default function WorkingWithRemoteArraysAsync() {
-  const [todos, setTodos] = useState([]);
+  const [todos, setTodos] = useState<Todo[]>([]);
   const fetchTodos = async () => {
     setTodos(await client.fetchTodos());
   };
-  const removeTodo = async (todo) => {
+  const removeTodo = async (todo: Todo) => {
     setTodos(await client.removeTodo(todo));
   };
   const createNewTodo = async () => {
-  setTodos(await client.createNewTodo());
-};
+    setTodos(await client.createNewTodo());
+  };
 
   useEffect(() => {
     fetchTodos();
   }, []);
   return (
     <div>
-        <FaPlusCircle onClick={createNewTodo} id="wd-create-todo"
-  className="cursor-pointer text-green-600" />
+      <FaPlusCircle
+        onClick={createNewTodo}
+        id="wd-create-todo"
+        className="cursor-pointer text-green-600"
+      />
       <ul>
         {todos.map((todo) => (
           <li key={todo.id}>
