@@ -26,3 +26,10 @@ export const createNewTodo = async () => {
   const response = await axios.get(`${TODOS_API}/create`);
   return response.data;
 };
+export const fetchHello = async () => {
+  const response = await fetch("/api/lab5/hello");
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+  return response.json();
+};

@@ -1,3 +1,5 @@
+import CalculatorNextWebApiClient from "./Calculator";
+import HelloRoute from "./HelloRoute";
 import HttpClient from "./HttpClient";
 import "./index.css";
 import PathParameters from "./PathParameters";
@@ -26,6 +28,8 @@ export default function Environment() {
       <HttpClient />
       <WorkingWithRemoteObjectsAsync />
       <WorkingWithRemoteArraysAsync />
+      <HelloRoute />
+      <CalculatorNextWebApiClient />
     </div>
   );
 }
