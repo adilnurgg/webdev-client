@@ -19,6 +19,8 @@ export default function HttpClient() {
   }, []);
   return (
     <div>
+      <h3>Making Asynchronous Requests with an HTTP Client</h3>
+      <h4>Requesting on Click</h4>
       <button type="button" onClick={fetchWelcomeOnClick}>
         Fetch Welcome
       </button>

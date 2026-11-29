@@ -19,6 +19,7 @@ export default function WorkingWithRemoteObjects() {
   const ASSIGNMENT_API_URL = `${HTTP_SERVER}/lab5/assignment`;
   return (
     <div>
+      <h3>Working with Objects</h3>
       <h4>Retrieving Objects</h4>
       <a
         id="wd-retrieve-assignments"

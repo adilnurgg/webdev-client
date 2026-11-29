@@ -6,6 +6,10 @@ export default function Labs() {
       <h1>Labs</h1>
       <h2>Adilnur Istekov</h2>
       <a href="https://github.com/adilnurgg/webdev-client" >https://github.com/adilnurgg/webdev-client</a>
+      <br />
+      <a id="wd-server-github-link" href="https://github.com/adilnurgg/webdev-server">https://github.com/adilnurgg/webdev-server</a>
+      <br />
+      <a id="wd-server-root-link" href="https://webdev-server-f8t5.onrender.com/">https://webdev-server-f8t5.onrender.com/</a>
       <ul>
         <li>
           <Link href="/labs/lab1">Lab 1: HTML Examples</Link>

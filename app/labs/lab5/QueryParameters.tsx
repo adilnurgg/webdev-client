@@ -7,6 +7,7 @@ export default function QueryParameters() {
   const [b, setB] = useState("7");
   return (
     <div>
+      <h3>Query Parameters</h3>
       <input className="border border-gray-300 rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500" type="text" value={a} onChange={(e) => setA(e.target.value)} />{" "}
       <input className="border m-2 border-gray-300 rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500" value={b} onChange={(e) => setB(e.target.value)} />
       <br />
