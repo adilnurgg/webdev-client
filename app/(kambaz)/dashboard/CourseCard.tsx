@@ -3,6 +3,7 @@ import Image from "next/image";
 import { useCoursesStore, type Course } from "../store/coursesStore";
 import { useEnrollmentsStore } from "../store/enrollmentsStore";
 import { useAccountContext } from "../account/AccountContext";
+import * as client from "../courses/client";
 export default function CourseCard({
   course,
   onEdit,
@@ -17,12 +18,14 @@ export default function CourseCard({
   const enrolled = currentUser
     ? enrollments.some((e) => e.user === currentUser._id && e.course === course._id)
     : null;
-  const toggleEnrollment = () => {
+  const toggleEnrollment = async () => {
     if (!currentUser) return;
     if (enrolled) {
+       await client.unenrollFromCourse(currentUser._id, course._id);
       unenrollFromCourse(currentUser._id, course._id);
     } else {
-      enrollIntoCourse(currentUser._id, course._id);
+      const enrollment = await client.enrollIntoCourse(currentUser._id, course._id);
+      enrollIntoCourse(enrollment);
     }
   };
   return (

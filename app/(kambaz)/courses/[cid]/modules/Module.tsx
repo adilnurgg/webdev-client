@@ -5,7 +5,15 @@ import {
 import ModuleControlButtons from "./ModuleControlButtons";
 import Lesson from "./Lesson";
 
-export default function Module({ module }: { module: CourseModule }) {
+export default function Module({
+  module,
+  onUpdateModule,
+  onRemoveModule,
+}: {
+  module: CourseModule;
+  onUpdateModule: (module: CourseModule) => void;
+  onRemoveModule: (moduleId: string) => void;
+}) {
   const updateModule = useModulesStore((state) => state.updateModule);
   return (
     <li className="wd-module mb-5 overflow-hidden border border-neutral-400 p-0 text-xl">
@@ -17,7 +25,7 @@ export default function Module({ module }: { module: CourseModule }) {
             autoFocus
             onKeyDown={(e) => {
               if (e.key === "Enter") {
-                updateModule({
+                onUpdateModule({
                   ...module,
                   name: e.currentTarget.value,
                   editing: false,
@@ -28,7 +36,7 @@ export default function Module({ module }: { module: CourseModule }) {
         ) : (
           <span>{module.name}</span>
         )}
-        <ModuleControlButtons moduleId={module._id} />
+        <ModuleControlButtons moduleId={module._id} onRemoveModule={onRemoveModule} />
       </div>
       <ul className="wd-lessons m-0 list-none p-0">
         {module.lessons?.map((lesson) => (

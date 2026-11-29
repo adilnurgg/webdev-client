@@ -1,10 +1,18 @@
 import { useState } from "react";
 import { FaTrash } from "react-icons/fa6";
-import { useAssignmentStore } from "../../../store/assignmentsStore";
+import { useAssignmentsStore } from "../../../store/assignmentsStore";
 
-export default function AssignmentDeletion({assignmentId}:{assignmentId: string}) {
+export default function AssignmentDeletion({
+  assignmentId,
+  onDeleteAssignment,
+}: {
+  assignmentId: string;
+  onDeleteAssignment: (assignmentId: string) => void;
+}) {
   const [show, setShow] = useState(false);
-  const deleteAssignment = useAssignmentStore((state) => state.deleteAssignment);
+  const deleteAssignment = useAssignmentsStore(
+    (state) => state.deleteAssignment,
+  );
   return (
     <>
       <button
@@ -12,7 +20,7 @@ export default function AssignmentDeletion({assignmentId}:{assignmentId: string}
         className="ml-auto h-8 shrink-0 self-center"
         onClick={() => setShow(true)}
       >
-        <FaTrash  />
+        <FaTrash />
       </button>
       {show && (
         <div
@@ -31,12 +39,14 @@ export default function AssignmentDeletion({assignmentId}:{assignmentId: string}
                 ×
               </button>
             </div>
-            <p className="m-4">Are you sure you want to delete this assignment?</p>
+            <p className="m-4">
+              Are you sure you want to delete this assignment?
+            </p>
             <div className="flex justify-end gap-2 border-t border-neutral-200 px-4 py-3">
-                <button
+              <button
                 type="button"
                 onClick={() => {
-                  deleteAssignment(assignmentId);
+                  onDeleteAssignment(assignmentId);
                   setShow(false);
                 }}
                 className="rounded border border-neutral-300 bg-white px-3 py-1.5 text-sm"
@@ -52,7 +62,6 @@ export default function AssignmentDeletion({assignmentId}:{assignmentId: string}
               >
                 No
               </button>
-              
             </div>
           </div>
         </div>

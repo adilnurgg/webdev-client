@@ -8,6 +8,7 @@ import Breadcrumb from "./Breadcrumb";
 import { useCoursesStore } from "../../store/coursesStore";
 import { useAccountContext } from "../../account/AccountContext";
 import { useEnrollmentsStore } from "../../store/enrollmentsStore";
+import * as client from "../client";
 
 export default function CoursesLayout({
   children,
@@ -22,23 +23,35 @@ export default function CoursesLayout({
   const { currentUser } = useAccountContext();
   const enrollments = useEnrollmentsStore((state) => state.enrollments);
   const router = useRouter();
-    const enrolled =
+  const setEnrollments = useEnrollmentsStore((state) => state.setEnrollments);
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    const load = async () => {
+      setEnrollments(currentUser ? await client.findMyEnrollments() : []);
+      setLoaded(true);
+    };
+    load();
+  }, [currentUser]);
+  const enrolled =
     currentUser !== null &&
     enrollments.some(
       (e) => e.user === currentUser._id && e.course === courseId,
     );
 
   useEffect(() => {
-    if (!enrolled) router.push("/dashboard");
-  }, [enrolled, router]);
+    if (loaded && !enrolled) router.push("/dashboard");
+  }, [loaded, enrolled, router]);
 
-  if (!enrolled) return null;
+  if (!loaded || !enrolled) return null;
 
-    return (
+  return (
     <div id="wd-courses">
       <h2 className="text-2xl font-semibold text-red-600">
-        <FaAlignJustify title="Toggle course navigation" className="me-4 mb-1 inline cursor-pointer text-xl"
-          onClick={() => setShowCourseNav(!showCourseNav)} />
+        <FaAlignJustify
+          title="Toggle course navigation"
+          className="me-4 mb-1 inline cursor-pointer text-xl"
+          onClick={() => setShowCourseNav(!showCourseNav)}
+        />
         <Breadcrumb course={course} />
       </h2>
       <hr className="my-3" />

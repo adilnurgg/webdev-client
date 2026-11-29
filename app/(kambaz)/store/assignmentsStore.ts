@@ -22,20 +22,15 @@ type AssignmentsStore = {
   deleteAssignment: (assignmentId: string) => void;
   updateAssignment: (assignment: Assignment) => void;
   editAssignment: (assignmentId: string) => void;
+  setAssignments: (assignments: Assignment[]) => void;
 };
 
-export const useAssignmentStore = create<AssignmentsStore>((set) => ({
+export const useAssignmentsStore = create<AssignmentsStore>((set) => ({
   assignments: assignmentsJson as Assignment[],
   addAssignment: (assignment) =>
-    set((state) => ({
-      assignments: [
-        ...state.assignments,
-        {
-          ...assignment,
-          _id: assignment._id ?? crypto.randomUUID(),
-        },
-      ],
-    })),
+  set((state) => ({
+    assignments: [...state.assignments, assignment],
+  })),
     deleteAssignment: (assignmentId) =>
     set((state) => ({
       assignments: state.assignments.filter((a) => a._id !== assignmentId),
@@ -50,4 +45,5 @@ export const useAssignmentStore = create<AssignmentsStore>((set) => ({
         a._id === assignmentId ? { ...a, editing: true } : a,
       ),
     })),
+    setAssignments: (assignments) => set({ assignments }),
 }));

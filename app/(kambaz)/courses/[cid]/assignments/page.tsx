@@ -1,10 +1,12 @@
-"use client"
+"use client";
 import { FaPlus, FaSearch } from "react-icons/fa";
 import AssignmentItem from "./AssignmentItem";
 import * as db from "../../../database";
-import { useAssignmentStore } from "@/app/(kambaz)/store/assignmentsStore";
+import { useAssignmentsStore } from "@/app/(kambaz)/store/assignmentsStore";
 import { useParams } from "next/navigation";
+import { useEffect } from "react";
 import Link from "next/link";
+import * as client from "../../client";
 
 export default function Assignments({
   params,
@@ -12,8 +14,25 @@ export default function Assignments({
   params: Promise<{ cid: string }>;
 }) {
   const { cid } = useParams();
+  const courseId = String(cid);
   const aid = "new";
-  const assignments = useAssignmentStore((state) => state.assignments).filter(a => a.course === cid);
+  const assignments = useAssignmentsStore((state) => state.assignments).filter(
+    (a) => a.course === cid,
+  );
+  const setAssignments = useAssignmentsStore((state) => state.setAssignments);
+  const deleteAssignment = useAssignmentsStore(
+    (state) => state.deleteAssignment,
+  );
+  useEffect(() => {
+    const load = async () => {
+      setAssignments(await client.findAssignmentsForCourse(courseId));
+    };
+    load();
+  }, [courseId]);
+  const onDeleteAssignment = async (assignmentId: string) => {
+    await client.deleteAssignment(assignmentId);
+    deleteAssignment(assignmentId);
+  };
   return (
     <div id="wd-assignments">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -62,6 +81,7 @@ export default function Assignments({
             aid={assignment._id}
             title={assignment.title}
             details={`Multiple Modules | Not available until ${assignment.available} | Due ${assignment.due} | ${assignment.points} pts`}
+            onDeleteAssignment={onDeleteAssignment}
           />
         ))}
       </ul>

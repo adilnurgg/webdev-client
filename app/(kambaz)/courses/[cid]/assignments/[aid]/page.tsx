@@ -1,7 +1,8 @@
 "use client";
-import { useAssignmentStore } from "@/app/(kambaz)/store/assignmentsStore";
+import { useAssignmentsStore } from "@/app/(kambaz)/store/assignmentsStore";
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
+import * as client from "../../../client";
 
 export default function AssignmentEditor({
   params,
@@ -9,7 +10,7 @@ export default function AssignmentEditor({
   params: Promise<{ cid: string; aid: string }>;
 }) {
   const { cid, aid } = useParams();
-  const assignments = useAssignmentStore((state) => state.assignments);
+  const assignments = useAssignmentsStore((state) => state.assignments);
   const assignment = assignments.find((a) => a._id === aid);
   const [title, setTitle] = useState(assignment?.title ?? "");
   const [description, setDescription] = useState(assignment?.description ?? "");
@@ -23,12 +24,12 @@ export default function AssignmentEditor({
   const [availableUntil, setAvailableUntil] = useState(
     assignment?.availableUntil ?? "",
   );
-  const addAssignment = useAssignmentStore((state) => state.addAssignment);
-  const updateAssignment = useAssignmentStore((state) => state.updateAssignment);
+  const addAssignment = useAssignmentsStore((state) => state.addAssignment);
+  const updateAssignment = useAssignmentsStore((state) => state.updateAssignment);
   const router = useRouter();
-  const listUrl = `/courses/${cid}/assignments`;
+  const listUrl = `/courses/${cid}/assignments`;  
 
-  const handleSave = () => {
+  const handleSave = async () => {
     const fields = {
       title,
       description,
@@ -38,13 +39,11 @@ export default function AssignmentEditor({
       availableUntil,
     };
     if (assignment) {
-      updateAssignment({ ...assignment, ...fields });
+      const saved = await client.updateAssignment({ ...assignment, ...fields });
+      updateAssignment(saved);
     } else {
-      addAssignment({
-        _id: crypto.randomUUID(),
-        course: String(cid),
-        ...fields,
-      });
+      const created = await client.createAssignmentForCourse(String(cid), fields);
+      addAssignment(created);
     }
     router.push(listUrl);
   };
