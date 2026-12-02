@@ -9,7 +9,7 @@ export default function Labs() {
       <br />
       <a id="wd-server-github-link" href="https://github.com/adilnurgg/webdev-server">https://github.com/adilnurgg/webdev-server</a>
       <br />
-      <a id="wd-server-root-link" href="https://webdev-server-f8t5.onrender.com/">https://webdev-server-f8t5.onrender.com/</a>
+      <a id="wd-server-root-link" href="https://webdev-server-1-169v.onrender.com/">https://webdev-server-1-169v.onrender.com/</a>
       <ul>
         <li>
           <Link href="/labs/lab1">Lab 1: HTML Examples</Link>
@@ -21,10 +21,13 @@ export default function Labs() {
           <Link href="/labs/lab3">Lab 3: JavaScript Fundamentals</Link>
         </li>
         <li>
-          <Link href="/labs/lab4" id="wd-lab4-link">Lab 4</Link>
+          <Link href="/labs/lab4" id="wd-lab4-link">Lab 4: Client state</Link>
         </li>
         <li>
-          <Link href="/labs/lab5">Lab 5</Link>
+          <Link href="/labs/lab5">Lab 5: Node.js</Link>
+        </li>
+        <li>
+          <Link href="/labs/lab6">Lab 6: MongoDB</Link>
         </li>
       </ul>
     </div>
