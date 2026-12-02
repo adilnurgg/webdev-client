@@ -23,10 +23,10 @@ export default function Modules() {
     addModule(created);
   };
   const setModules = useModulesStore((state) => state.setModules);
+  const load = async () => {
+    setModules(await client.findModulesForCourse(courseId));
+  };
   useEffect(() => {
-    const load = async () => {
-      setModules(await client.findModulesForCourse(courseId));
-    };
     load();
   }, [courseId]);
   const onRemoveModule = async (moduleId: string) => {
@@ -34,8 +34,8 @@ export default function Modules() {
     deleteModule(moduleId);
   };
   const onUpdateModule = async (module: CourseModule) => {
-    const saved = await client.updateModule(module);
-    updateModule(saved);
+    await client.updateModule(module);
+    updateModule(module);
   };
 
   return (
