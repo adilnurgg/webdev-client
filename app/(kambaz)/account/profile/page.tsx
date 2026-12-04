@@ -18,14 +18,16 @@ export default function Profile() {
     setProfile(currentUser);
   }, [currentUser, router]);
 
-  const signout = () => {
+  const signout = async () => {
+    await client.signout();
     setCurrentUser(null);
     router.push("/account/signin");
   };
   const updateProfile = async () => {
     if (!profile) return;
-    const user = await client.updateUser(profile);
-    setCurrentUser(user);
+    const { password, ...rest } = profile;
+    await client.updateUser(password ? profile : rest);
+    setCurrentUser(await client.profile());
   };
 
   if (!profile) return null;
@@ -40,7 +42,7 @@ export default function Profile() {
       />
       <br />
       <input
-        value={profile.password}
+        value={profile.password ?? ""}
         onChange={(e) => setProfile({ ...profile, password: e.target.value })}
         placeholder="password"
         type="password"
@@ -90,6 +92,10 @@ export default function Profile() {
         <option value="FACULTY">Faculty</option>
         <option value="STUDENT">Student</option>
       </select>
+      <br />
+      <button type="button" onClick={updateProfile} id="wd-update-profile-btn">
+        Update
+      </button>
       <br />
       <button type="button" onClick={signout} id="wd-signout-btn">
         Sign out

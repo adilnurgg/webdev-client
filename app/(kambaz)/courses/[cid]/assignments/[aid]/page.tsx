@@ -3,6 +3,8 @@ import { useAssignmentsStore } from "@/app/(kambaz)/store/assignmentsStore";
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
 import * as client from "../../../client";
+import { useAccountContext } from "@/app/(kambaz)/account/AccountContext";
+import { isFaculty } from "@/app/(kambaz)/account/roles";
 
 export default function AssignmentEditor({
   params,
@@ -27,6 +29,8 @@ export default function AssignmentEditor({
   const addAssignment = useAssignmentsStore((state) => state.addAssignment);
   const updateAssignment = useAssignmentsStore((state) => state.updateAssignment);
   const router = useRouter();
+  const { currentUser } = useAccountContext();
+  const faculty = isFaculty(currentUser);
   const listUrl = `/courses/${cid}/assignments`;  
 
   const handleSave = async () => {
@@ -53,6 +57,7 @@ export default function AssignmentEditor({
 
   return (
     <div id="wd-assignments-editor">
+      <fieldset disabled={!faculty} className="min-w-0">
       <label htmlFor="wd-name">Assignment Name</label>
       <br />
       <input
@@ -197,10 +202,15 @@ export default function AssignmentEditor({
       <textarea className="h-50 w-full" id="wd-ai-editor-notes" />
       <br />
       <br />
+      </fieldset>
       <div>
-        <button type="button" id="wd-save-assignment" onClick={handleSave}>
-          Save
-        </button>{" "}
+        {faculty && (
+          <>
+            <button type="button" id="wd-save-assignment" onClick={handleSave}>
+              Save
+            </button>{" "}
+          </>
+        )}
         <button type="button" id="wd-cancel-assignment" onClick={handleCancel}>
           Cancel
         </button>

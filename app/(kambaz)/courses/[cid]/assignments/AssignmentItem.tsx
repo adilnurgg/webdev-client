@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { FaFileAlt } from "react-icons/fa";
 import AssignmentDeletion from "./AssignmentDeletion";
+import { useAccountContext } from "../../../account/AccountContext";
+import { isFaculty } from "../../../account/roles";
 
 export default function AssignmentItem({
   cid, aid, title, details, onDeleteAssignment
@@ -11,6 +13,7 @@ export default function AssignmentItem({
   details: string;
   onDeleteAssignment: (assignmentId: string) => void;
 }) {
+  const { currentUser } = useAccountContext();
   return (
     <li className="wd-assignment-list-item mb-3 flex gap-3 border border-neutral-300 border-l-[3px] border-l-green-600 bg-white p-3">
       <FaFileAlt className="mt-1 shrink-0 text-xl text-green-700" />
@@ -24,7 +27,7 @@ export default function AssignmentItem({
         <div className="mt-1 text-sm text-neutral-600">{details}</div>
       </div>
       
-      <AssignmentDeletion assignmentId = {aid} onDeleteAssignment={onDeleteAssignment}/>
+      {isFaculty(currentUser) && <AssignmentDeletion assignmentId = {aid} onDeleteAssignment={onDeleteAssignment}/>}
     </li>
   );
 }

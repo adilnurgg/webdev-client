@@ -2,6 +2,8 @@ import { FaCheckCircle, FaPencilAlt, FaTrash } from "react-icons/fa";
 import { BsPlus } from "react-icons/bs";
 import { IoEllipsisVertical } from "react-icons/io5";
 import { useModulesStore } from "../../../store/modulesStore";
+import { useAccountContext } from "../../../account/AccountContext";
+import { isFaculty } from "../../../account/roles";
 
 export default function ModuleControlButtons({
   moduleId,
@@ -11,20 +13,27 @@ export default function ModuleControlButtons({
   onRemoveModule: (moduleId: string) => void;
 }) {
   const editModule = useModulesStore((state) => state.editModule);
+  const { currentUser } = useAccountContext();
+  const faculty = isFaculty(currentUser);
+
   return (
     <div className="flex items-center gap-2">
-      <FaPencilAlt
-        className="cursor-pointer text-blue-600"
-        onClick={() => editModule(moduleId)}
-        title="Edit module"
-      />
-      <FaTrash
-        className="cursor-pointer text-red-600"
-        onClick={() => onRemoveModule(moduleId)}
-        title="Delete module"
-      />
+      {faculty && (
+        <>
+          <FaPencilAlt
+            className="cursor-pointer text-blue-600"
+            onClick={() => editModule(moduleId)}
+            title="Edit module"
+          />
+          <FaTrash
+            className="cursor-pointer text-red-600"
+            onClick={() => onRemoveModule(moduleId)}
+            title="Delete module"
+          />
+        </>
+      )}
       <FaCheckCircle className="text-green-600" />
-      <BsPlus className="text-3xl" />
+      {faculty && <BsPlus className="text-3xl" />}
       <IoEllipsisVertical className="text-xl" />
     </div>
   );
